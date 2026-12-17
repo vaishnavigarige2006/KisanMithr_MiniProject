@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kisan Mithr | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/common.css">
+
+    <script src="/js/common.js" defer></script>
+    <script src="/js/location.js" defer></script>
+
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .admin-heading {
+            margin-bottom: 25px;
+        }
+
+        .admin-heading h1 {
+            color: #174a2c;
+            margin-bottom: 8px;
+        }
+
+        .admin-heading p {
+            color: #66756a;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.07);
+        }
+
+        .admin-card h2 {
+            color: #174a2c;
+            margin-top: 0;
+        }
+
+        .scheme-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #405447;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #dce6dc;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #236b3b;
+        }
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .admin-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .save-btn {
+            background: #174a2c;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #236b3b;
+        }
+
+        .cancel-btn {
+            background: #e9eee9;
+            color: #24352a;
+        }
+
+        .scheme-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .scheme-item {
+            padding: 18px;
+            border: 1px solid #e0e8e0;
+            border-radius: 9px;
+            background: #fff;
+        }
+
+        .scheme-item h3 {
+            color: #174a2c;
+            margin: 0 0 10px;
+        }
+
+        .scheme-item p {
+            color: #526256;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .scheme-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .edit-btn {
+            background: #e8f1e8;
+            color: #174a2c;
+        }
+
+        .delete-btn {
+            background: #fdeaea;
+            color: #a32626;
+        }
+
+        .status-message {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 7px;
+            display: none;
+        }
+
+        .status-message.success {
+            display: block;
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        .status-message.error {
+            display: block;
+            background: #fdeaea;
+            color: #a32626;
+        }
+
+        .empty-message {
+            color: #66756a;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 650px) {
+            .scheme-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width,
+            .form-actions {
+                grid-column: 1;
+            }
+
+            .admin-container {
+                padding: 12px;
+            }
+
+            .admin-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Shared header -->
+    <div id="site-header"></div>
+
+    <main class="admin-container">
+
+        <section class="admin-heading">
+            <h1>Admin Dashboard</h1>
+            <p>Manage government schemes on Kisan Mithr.</p>
+        </section>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <!-- Add / Edit Scheme -->
+        <section class="admin-card">
+
+            <h2 id="formHeading">Add New Government Scheme</h2>
+
+            <form id="schemeForm" class="scheme-form">
+
+                <div class="form-group full-width">
+                    <label for="title">Scheme Title *</label>
+                    <input
+                        type="text"
+                        id="title"
+                        maxlength="150"
+                        required
+                        placeholder="Enter scheme name">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description *</label>
+                    <textarea
+                        id="description"
+                        maxlength="3000"
+                        required
+                        placeholder="Enter scheme description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input
+                        type="text"
+                        id="department"
+                        placeholder="Enter department name">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicationUrl">Application URL</label>
+                    <input
+                        type="url"
+                        id="applicationUrl"
+                        placeholder="https://example.com">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="eligibility">Eligibility</label>
+                    <textarea
+                        id="eligibility"
+                        maxlength="2000"
+                        placeholder="Who can apply?"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="benefits">Benefits</label>
+                    <textarea
+                        id="benefits"
+                        maxlength="2000"
+                        placeholder="What benefits are provided?"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="documents">Required Documents</label>
+                    <textarea
+                        id="documents"
+                        maxlength="2000"
+                        placeholder="List the required documents"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="applicationProcess">Application Process</label>
+                    <textarea
+                        id="applicationProcess"
+                        maxlength="2000"
+                        placeholder="Explain how to apply"></textarea>
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="admin-btn save-btn" id="saveButton">
+                        Add Scheme
+                    </button>
+
+                    <button
+                        type="button"
+                        class="admin-btn cancel-btn"
+                        id="cancelButton"
+                        hidden>
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Existing Schemes -->
+        <section class="admin-card">
+
+            <h2>Manage Government Schemes</h2>
+
+            <div id="schemeList" class="scheme-list">
+                <p class="empty-message">Loading schemes...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Shared footer -->
+    <div id="site-footer"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const token = sessionStorage.getItem("token");
+
+            let currentUser = null;
+
+            try {
+                currentUser = JSON.parse(
+                    sessionStorage.getItem("user") || "null"
+                );
+            } catch (error) {
+                currentUser = null;
+            }
+
+            // Only admins can access this page
+            if (!token || currentUser?.role !== "admin") {
+                alert("Access denied. Admin login required.");
+                window.location.replace("/index.html");
+                return;
+            }
+
+            const schemeForm = document.getElementById("schemeForm");
+            const schemeList = document.getElementById("schemeList");
+            const statusMessage = document.getElementById("statusMessage");
+            const formHeading = document.getElementById("formHeading");
+            const saveButton = document.getElementById("saveButton");
+            const cancelButton = document.getElementById("cancelButton");
+
+            let editingSchemeId = null;
+
+            function showMessage(message, type = "success") {
+                statusMessage.textContent = message;
+                statusMessage.className = "status-message " + type;
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }
+
+            function getFormData() {
+                return {
+                    title: document.getElementById("title").value.trim(),
+                    description: document.getElementById("description").value.trim(),
+                    department: document.getElementById("department").value.trim(),
+                    applicationUrl: document.getElementById("applicationUrl").value.trim(),
+                    eligibility: document.getElementById("eligibility").value.trim(),
+                    benefits: document.getElementById("benefits").value.trim(),
+                    documents: document.getElementById("documents").value.trim(),
+                    applicationProcess: document.getElementById("applicationProcess").value.trim(),
+                    published: true
+                };
+            }
+
+            function resetForm() {
+                schemeForm.reset();
+                editingSchemeId = null;
+
+                formHeading.textContent = "Add New Government Scheme";
+                saveButton.textContent = "Add Scheme";
+                cancelButton.hidden = true;
+            }
+
+            cancelButton.addEventListener("click", resetForm);
+
+            async function loadSchemes() {
+                schemeList.innerHTML =
+                    '<p class="empty-message">Loading schemes...</p>';
+
+                try {
+                    const data = await api("/schemes");
+
+                    const schemes = data.schemes || [];
+
+                    if (schemes.length === 0) {
+                        schemeList.innerHTML =
+                            '<p class="empty-message">No published schemes found.</p>';
+                        return;
+                    }
+
+                    schemeList.innerHTML = "";
+
+                    schemes.forEach(scheme => {
+
+                        const item = document.createElement("article");
+                        item.className = "scheme-item";
+
+                        const title = document.createElement("h3");
+                        title.textContent = scheme.title || "Untitled Scheme";
+
+                        const description = document.createElement("p");
+                        description.textContent = scheme.description || "";
+
+                        const department = document.createElement("p");
+                        department.textContent =
+                            "Department: " + (scheme.department || "Not specified");
+
+                        const actions = document.createElement("div");
+                        actions.className = "scheme-actions";
+
+                        const editButton = document.createElement("button");
+                        editButton.type = "button";
+                        editButton.className = "admin-btn edit-btn";
+                        editButton.textContent = "Edit";
+
+                        editButton.addEventListener("click", () => {
+                            editScheme(scheme);
+                        });
+
+                        const deleteButton = document.createElement("button");
+                        deleteButton.type = "button";
+                        deleteButton.className = "admin-btn delete-btn";
+                        deleteButton.textContent = "Delete";
+
+                        deleteButton.addEventListener("click", () => {
+                            deleteScheme(scheme._id);
+                        });
+
+                        actions.append(editButton, deleteButton);
+                        item.append(title, description, department, actions);
+
+                        schemeList.appendChild(item);
+                    });
+
+                } catch (error) {
+                    schemeList.innerHTML =
+                        '<p class="empty-message">Unable to load schemes.</p>';
+
+                    showMessage(error.message, "error");
+                }
+            }
+
+            function editScheme(scheme) {
+
+                editingSchemeId = scheme._id;
+
+                document.getElementById("title").value =
+                    scheme.title || "";
+
+                document.getElementById("description").value =
+                    scheme.description || "";
+
+                document.getElementById("department").value =
+                    scheme.department || "";
+
+                document.getElementById("applicationUrl").value =
+                    scheme.applicationUrl || "";
+
+                document.getElementById("eligibility").value =
+                    scheme.eligibility || "";
+
+                document.getElementById("benefits").value =
+                    scheme.benefits || "";
+
+                document.getElementById("documents").value =
+                    scheme.documents || "";
+
+                document.getElementById("applicationProcess").value =
+                    scheme.applicationProcess || "";
+
+                formHeading.textContent = "Edit Government Scheme";
+                saveButton.textContent = "Update Scheme";
+                cancelButton.hidden = false;
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }
+
+            schemeForm.addEventListener("submit", async (event) => {
+
+                event.preventDefault();
+
+                const schemeData = getFormData();
+
+                saveButton.disabled = true;
+                saveButton.textContent = "Please wait...";
+
+                try {
+
+                    if (editingSchemeId) {
+
+                        await api(
+                            "/admin/schemes/" + encodeURIComponent(editingSchemeId),
+                            "PUT",
+                            schemeData
+                        );
+
+                        showMessage("Scheme updated successfully!");
+
+                    } else {
+
+                        await api(
+                            "/admin/schemes",
+                            "POST",
+                            schemeData
+                        );
+
+                        showMessage("Scheme added successfully!");
+                    }
+
+                    resetForm();
+                    await loadSchemes();
+
+                } catch (error) {
+
+                    showMessage(error.message, "error");
+
+                } finally {
+
+                    saveButton.disabled = false;
+
+                    if (editingSchemeId) {
+                        saveButton.textContent = "Update Scheme";
+                    } else {
+                        saveButton.textContent = "Add Scheme";
+                    }
+                }
+            });
+
+            async function deleteScheme(id) {
+
+                const confirmed = confirm(
+                    "Are you sure you want to delete this scheme?"
+                );
+
+                if (!confirmed) return;
+
+                try {
+
+                    await api(
+                        "/admin/schemes/" + encodeURIComponent(id),
+                        "DELETE"
+                    );
+
+                    showMessage("Scheme deleted successfully!");
+
+                    await loadSchemes();
+
+                } catch (error) {
+
+                    showMessage(error.message, "error");
+                }
+            }
+
+            loadSchemes();
+
+        });
+    </script>
+
+</body>
+</html>

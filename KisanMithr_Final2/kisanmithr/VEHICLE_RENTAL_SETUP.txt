@@ -1,0 +1,37 @@
+KISAN MITHR - VEHICLE / FARM EQUIPMENT RENTAL
+
+Integrated files:
+- models/Vehicle.js
+- models/RentalBooking.js
+- routes/vehicleRental.js
+- public/features/vehicle-rental.html
+- public/css/vehicle-rental.css
+- public/js/vehicle-rental.js
+- server.js (route registration, 8 MB JSON body limit for resized photo uploads)
+
+SETUP
+1. Extract this project folder.
+2. Keep your own .env file in the kisanmithr folder (this archive intentionally does not include .env secrets).
+3. Open PowerShell in the folder that contains package.json:
+   cd path\to\kisanmithr
+4. Install dependencies:
+   npm.cmd install
+5. Start the server:
+   npm.cmd start
+6. Sign in with a farmer account and open:
+   http://localhost:3000/features/vehicle-rental.html
+
+FEATURES
+- Give equipment for rent or take equipment for rent.
+- Categories: tractors, combine harvesters, rotavators, cultivators, seed drills, threshers, power tillers, sprayers, water pumps, trailers, ploughs, transplanters, balers and other.
+- Up to 4 photos per listing. Images are resized in the browser and stored as data URLs in MongoDB.
+- Rental pricing: per hour, per day or per acre.
+- GPS capture for listing location and optional renter farm location. Browser permission is requested only after the user clicks the GPS button.
+- Owner incoming requests, accept/reject, renter request history and cancellation of pending requests.
+- Accepted bookings lock the date range atomically in the Vehicle document. Overlapping pending requests are rejected automatically; non-overlapping requests can still be accepted.
+
+NOTES
+- GPS works on localhost or a secure HTTPS deployment, subject to browser permission.
+- Use a MongoDB deployment with enough storage for the listing photos. For a production deployment, move photos to object storage and store their URLs instead of keeping image data in MongoDB.
+- The rental feature is available to authenticated farmer accounts, consistent with the current Kisan Mithr account roles.
+- A request is not a confirmed booking until the equipment owner accepts it.

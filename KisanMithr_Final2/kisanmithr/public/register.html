@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mithr | Create Account</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            min-height: 100vh;
+            background: #f2f6ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,.12);
+        }
+
+        .image-section {
+            background:
+                linear-gradient(rgba(12,45,20,.55),rgba(12,45,20,.65)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200')
+                center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .image-content h1 {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .image-content h2 {
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .image-content p {
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .form-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 35px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .form-card h2 {
+            color: #245c31;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 12px 0 6px;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            border-color: #28743b;
+        }
+
+        .phone-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .phone-box span {
+            padding: 12px;
+            background: #f1f5ef;
+            border-right: 1px solid #ddd;
+        }
+
+        .phone-box input {
+            border: none;
+            border-radius: 0;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #28743b;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1d572c;
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .err {
+            color: #c62828;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            color: #1b5e20;
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 18px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .form-note a {
+            color: #28743b;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media(max-width:750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .image-section {
+                min-height: 220px;
+            }
+
+            .image-content h1 {
+                font-size: 29px;
+            }
+
+            .image-content h2 {
+                font-size: 20px;
+            }
+
+            .form-section {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="image-section">
+        <div class="image-content">
+            <h1>🌾 Kisan Mithr</h1>
+            <h2>Empowering Farmers, Growing Futures</h2>
+            <p>
+                Join our agricultural community!
+                Discover government schemes, check market prices,
+                connect with workers and make smarter farming decisions.
+                Together, let's grow a better future.
+            </p>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="form-card">
+
+            <h2>Create Account</h2>
+            <p class="subtitle">
+                Register with Kisan Mithr and get started.
+            </p>
+
+            <div id="msg" role="status"></div>
+
+            <form id="registerForm">
+
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="role">I am a</label>
+                <select id="role" required>
+                    <option value="farmer">Farmer</option>
+                    <option value="labour">Labour Group Leader</option>
+                    <option value="public">General User</option>
+                </select>
+
+                <label for="phone">Mobile Number</label>
+                <div class="phone-box">
+                    <span>+91</span>
+                    <input
+                        type="tel"
+                        id="phone"
+                        inputmode="numeric"
+                        maxlength="10"
+                        placeholder="Enter 10-digit mobile number"
+                        required
+                    >
+                </div>
+
+                <label for="password">Create Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Minimum 6 characters"
+                    minlength="6"
+                    maxlength="128"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    required
+                >
+
+                <button type="submit" class="btn" id="registerBtn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="form-note">
+                Already have an account?
+                <a href="/login.html">Log in</a>
+            </p>
+
+            <p class="form-note">
+                Your farming journey starts here. 🌱
+            </p>
+
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const form = document.getElementById("registerForm");
+    const msg = document.getElementById("msg");
+    const registerBtn = document.getElementById("registerBtn");
+
+    function showMessage(message, type = "err") {
+        msg.className = type;
+        msg.textContent = message;
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        msg.textContent = "";
+        msg.className = "";
+
+        const name = document.getElementById("name").value.trim();
+        const role = document.getElementById("role").value;
+        const phone = document.getElementById("phone").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (!name) {
+            showMessage("Please enter your full name.");
+            return;
+        }
+
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+            showMessage("Enter a valid 10-digit Indian mobile number.");
+            return;
+        }
+
+        if (password.length < 6) {
+            showMessage("Password must contain at least 6 characters.");
+            return;
+        }
+
+        if (password.length > 128) {
+            showMessage("Password cannot exceed 128 characters.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showMessage("Passwords do not match.");
+            return;
+        }
+
+        registerBtn.disabled = true;
+        registerBtn.textContent = "Creating Account...";
+
+        try {
+            const response = await fetch("/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    role: role,
+                    phone: phone,
+                    password: password,
+                    language: "en"
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Registration failed. Please try again."
+                );
+            }
+
+            if (!data.token || !data.user) {
+                throw new Error(
+                    "Server did not return login details. Check your server.js."
+                );
+            }
+
+            // Save login details
+            sessionStorage.setItem("token", data.token);
+            sessionStorage.setItem("user", JSON.stringify(data.user));
+
+            showMessage("Account created successfully! Redirecting...", "success");
+
+            // Redirect to dashboard
+            window.location.assign("/dashboard.html");
+
+        } catch (error) {
+            showMessage(error.message || "Something went wrong.");
+            registerBtn.disabled = false;
+            registerBtn.textContent = "Create Account";
+
+            console.error("Registration error:", error);
+        }
+    });
+</script>
+
+</body>
+</html>

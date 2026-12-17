@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kisan Mithr | Dashboard</title>
+
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+    <script src="/js/common.js" defer></script>
+    <script src="/js/language.js" defer></script>
+    <script src="/js/tts.js" defer></script>
+    <script src="/js/location.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Shared Navigation -->
+    <div id="site-header"></div>
+
+    <main class="dashboard">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <div>
+                <span class="welcome-label">
+                    YOUR DIGITAL FARMING COMPANION
+                </span>
+
+                <h1 id="welcomeTitle" data-i18n="welcome">
+                    Welcome to Kisan Mithr 🌱
+                </h1>
+
+                <p id="welcomeMessage">
+                    Everything you need for smarter and easier farming,
+                    all in one place.
+                </p>
+            </div>
+
+            <div class="welcome-illustration">
+                🌾
+            </div>
+
+        </section>
+
+        <!-- Admin Panel: Visible only to admins -->
+        <section id="adminSection" hidden
+            style="margin: 25px 0; padding: 22px; background: #eaf5ec; border: 1px solid #b9d8bf; border-radius: 12px;">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+
+                <div>
+                    <h2 style="color: #245c31; margin-bottom: 6px;">
+                        🛡️ Administrator Access
+                    </h2>
+
+                    <p style="color: #555;">
+                        Manage government schemes and administrative features.
+                    </p>
+                </div>
+
+                <a href="/admin.html"
+                   style="display: inline-block; padding: 12px 22px; background: #28743b; color: white; text-decoration: none; border-radius: 7px; font-weight: 600;">
+                    Open Admin Panel →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Services Introduction -->
+        <section class="dashboard-intro">
+
+            <div>
+                <span class="section-kicker">OUR SERVICES</span>
+
+                <h2 data-i18n="dashboard">
+                    Explore Our Features
+                </h2>
+
+                <p>
+                    Select a service to learn more and get started.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Feature Search -->
+        <section class="feature-search-section">
+
+            <div class="search-wrapper">
+
+                <span class="search-icon">🔍</span>
+
+                <input
+                    type="search"
+                    id="featureSearch"
+                    placeholder="Search farming services..."
+                    aria-label="Search farming services"
+                >
+
+            </div>
+
+        </section>
+
+        <!-- Feature Cards -->
+        <section class="feature-grid" id="featureGrid">
+
+            <!-- 01 Government Schemes -->
+            <a class="feature-card" href="/features/schemes.html">
+
+                <div class="feature-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521791055366-0d553872125f?w=800&q=80&utm_source=chatgpt.com"
+                        alt="Government agricultural support"
+                        loading="lazy"
+                    >
+
+                    <span class="feature-number">01</span>
+
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">🏛️</span>
+
+                    <h3 data-i18n="schemes">
+                        Government Schemes
+                    </h3>
+
+                    <p>
+                        Explore agricultural schemes, eligibility,
+                        benefits and application information.
+                    </p>
+
+                    <span class="feature-link">
+                        Explore schemes →
+                    </span>
+
+                </div>
+
+            </a>
+
+            
+<!-- 02 Crop Information -->
+<a class="feature-card" href="/features/crop-calculator.html">
+
+    <div class="feature-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80"
+            alt="Crop information and farming"
+            loading="lazy"
+        >
+
+        <span class="feature-number">02</span>
+
+    </div>
+
+    <div class="feature-info">
+
+        <span class="feature-icon">🌱</span>
+
+        <h3 data-i18n="cropInformation">
+            Crop Information
+        </h3>
+
+        <p>
+            Learn about suitable soil types, common crop diseases,
+            their symptoms and prevention methods.
+        </p>
+
+        <span class="feature-link">
+            View crop information →
+        </span>
+
+    </div>
+
+</a>
+
+
+            <!-- 03 Market Prices -->
+            <a class="feature-card" href="/features/market-prices.html">
+
+                <div class="feature-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80"
+                        alt="Vegetable market prices"
+                        loading="lazy"
+                    >
+
+                    <span class="feature-number">03</span>
+
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">📈</span>
+
+                    <h3 data-i18n="marketPrices">
+                        Market Prices
+                    </h3>
+
+                    <p>
+                        Check crop prices and compare market rates
+                        to make informed selling decisions.
+                    </p>
+
+                    <span class="feature-link">
+                        View prices →
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- 05 Vehicle Rental -->
+            <a class="feature-card" href="/features/vehicle-rental.html">
+
+                <div class="feature-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1530267981375-f0de937f5f13?auto=format&fit=crop&w=900&q=85"
+                        alt="Agricultural tractor"
+                        loading="lazy"
+                    >
+
+                    <span class="feature-number">05</span>
+
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">🚜</span>
+
+                    <h3 data-i18n="vehicleRental">
+                        Vehicle Rental
+                    </h3>
+
+                    <p>
+                        Find and rent tractors, harvesters
+                        and other agricultural machinery.
+                    </p>
+
+                    <span class="feature-link">
+                        Find vehicles →
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- 06 Labour Services -->
+            <a class="feature-card" href="/features/labour.html">
+
+                <div class="feature-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=85"
+                        alt="Farm workers working in a field"
+                        loading="lazy"
+                    >
+
+                    <span class="feature-number">06</span>
+
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">👨‍🌾</span>
+
+                    <h3 data-i18n="labour">
+                        Labour Services
+                    </h3>
+
+                    <p>
+                        Connect with agricultural workers and
+                        find people for farming activities.
+                    </p>
+
+                    <span class="feature-link">
+                        Find labour →
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- 08 Weather -->
+            <a class="feature-card" href="/features/weather.html">
+
+                <div class="feature-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=900&q=85"
+                        alt="Weather and clouds over a landscape"
+                        loading="lazy"
+                    >
+
+                    <span class="feature-number">08</span>
+
+                </div>
+
+                <div class="feature-info">
+
+                    <span class="feature-icon">🌦️</span>
+
+                    <h3 data-i18n="weather">
+                        7-Day Weather
+                    </h3>
+
+                    <p>
+                        Check weather forecasts to plan irrigation,
+                        sowing and harvesting activities.
+                    </p>
+
+                    <span class="feature-link">
+                        Check weather →
+                    </span>
+
+                </div>
+
+            </a>
+
+        </section>
+
+        <!-- No Search Results -->
+        <div id="noResults" hidden>
+            <h3>No services found</h3>
+            <p>Try searching with another keyword.</p>
+        </div>
+
+        <!-- Bottom Section -->
+        <section class="dashboard-bottom">
+
+            <h2>Growing Together 🌱</h2>
+
+            <p>
+                Useful information, helpful services and better
+                opportunities for farming communities.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <div id="site-footer"></div>
+
+    <!-- Role-based dashboard display -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            try {
+                const user = JSON.parse(
+                    sessionStorage.getItem("user") || "null"
+                );
+
+                if (!sessionStorage.getItem("token") || !user) {
+                    window.location.replace("/index.html");
+                    return;
+                }
+
+                const role = String(user.role || "").toLowerCase();
+
+                if (role === "admin") {
+                    document.getElementById("adminSection").hidden = false;
+
+                    document.getElementById("welcomeTitle").textContent =
+                        "Welcome, Administrator! 🌱";
+
+                    document.getElementById("welcomeMessage").textContent =
+                        "Access all Kisan Mithr services and manage the platform.";
+                }
+
+            } catch (error) {
+                console.error("Dashboard user check error:", error);
+                window.location.replace("/index.html");
+            }
+
+        });
+    </script>
+
+</body>
+</html>

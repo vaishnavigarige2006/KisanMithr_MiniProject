@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Market Prices - KisanMithr</title>
+
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/market-prices.css">
+
+    <script src="/js/common.js" defer></script>
+    <script src="/js/location.js" defer></script>
+    <script src="/js/language.js" defer></script>
+    <script src="/js/market-prices.js" defer></script>
+</head>
+
+<body>
+    <div id="site-header"></div>
+    <a href="/dashboard.html" class="dashboard-return" aria-label="Back to Dashboard">← Back to Dashboard</a>
+    <style>
+      .dashboard-return { display:inline-flex; align-items:center; gap:8px; margin:10px 20px 16px; padding:10px 16px; color:#14532d; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:10px; text-decoration:none; font-weight:700; }
+      .dashboard-return:hover { background:#dcfce7; }
+      .dashboard-return:focus-visible { outline:3px solid #16a34a; outline-offset:3px; }
+    </style>
+
+
+
+
+
+    <main class="market-container">
+
+        <header class="market-header">
+            <h1>Market Prices</h1>
+            <p>Check the latest crop prices in Telangana districts.</p>
+        </header>
+
+        <section class="market-search">
+
+            <h2>Find Crop Prices</h2>
+
+            <label for="districtSelect">Select District</label>
+
+            <select id="districtSelect">
+                <option value="">Select District</option>
+            </select>
+
+            <label for="cropSelect">Select Crop</label>
+
+            <select id="cropSelect" disabled>
+                <option value="">Select Crop</option>
+            </select>
+
+            <button type="button" id="searchButton">
+                Search Prices
+            </button>
+
+        </section>
+
+        <section class="price-result" id="resultContainer" hidden>
+
+            <h2>District-Level Crop Price Details</h2>
+
+            <div class="price-cards">
+
+                <div class="price-card">
+                    <h3>Today's Price</h3>
+                    <p id="currentPrice">--</p>
+                </div>
+
+                <div class="price-card">
+                    <h3>7-Day Minimum Price</h3>
+                    <p id="minPrice">--</p>
+                </div>
+
+                <div class="price-card">
+                    <h3>7-Day Maximum Price</h3>
+                    <p id="maxPrice">--</p>
+                </div>
+
+            </div>
+
+            <p>
+                <strong>Price Unit:</strong> Per Quintal
+            </p>
+
+           
+
+        </section>
+
+        <p id="message" class="error-message" role="alert"></p>
+
+    </main>
+
+</body>
+</html>

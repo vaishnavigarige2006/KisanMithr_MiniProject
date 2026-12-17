@@ -1,0 +1,116 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.about-page {
+    font-family: Arial, sans-serif;
+    color: #263b2a;
+}
+
+.about-hero {
+    min-height: 370px;
+    display: flex;
+    align-items: center;
+    padding: 60px 9%;
+    background:
+        linear-gradient(90deg, rgba(12,45,20,.85), rgba(12,45,20,.2)),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=85")
+        center/cover;
+    color: white;
+}
+
+.about-hero-content {
+    max-width: 650px;
+}
+
+.about-hero-content h1 {
+    font-size: clamp(32px, 5vw, 50px);
+}
+
+.about-hero-content p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.about-hero-content span,
+.about-heading span {
+    color: #71a75e;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.about-button {
+    display: inline-block;
+    padding: 13px 24px;
+    margin-top: 15px;
+    background: #76a94e;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.about-section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.about-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.about-heading h2 {
+    font-size: 32px;
+    color: #245a30;
+}
+
+.about-section > p {
+    line-height: 1.9;
+    color: #647064;
+    font-size: 16px;
+}
+
+.mission-section {
+    background: #f1f7ee;
+    max-width: none;
+    text-align: center;
+    padding-left: max(25px, calc((100% - 1050px)/2));
+    padding-right: max(25px, calc((100% - 1050px)/2));
+}
+
+.about-service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.about-service-grid article {
+    padding: 24px;
+    border-radius: 12px;
+    background: #f5f8f2;
+    border: 1px solid #e2ebdd;
+}
+
+.about-service-grid h3 {
+    color: #2c6938;
+}
+
+.about-service-grid p {
+    line-height: 1.7;
+    color: #657365;
+}
+
+.about-vision {
+    text-align: center;
+    padding: 55px 20px;
+    background: #245a30;
+    color: white;
+}
+
+.about-vision p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}

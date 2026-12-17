@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kisan Mithr | Agricultural Equipment Rental</title>
+  <link rel="stylesheet" href="/css/common.css"><link rel="stylesheet" href="/css/vehicle-rental.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/location.js" defer></script><script src="/js/language.js" defer></script>
+  <script src="/js/vehicle-rental.js" defer></script>
+</head>
+<body>
+
+
+
+  <div id="site-header"></div>
+    <a href="/dashboard.html" class="dashboard-return" aria-label="Back to Dashboard">← Back to Dashboard</a>
+    <style>
+      .dashboard-return { display:inline-flex; align-items:center; gap:8px; margin:10px 20px 16px; padding:10px 16px; color:#14532d; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:10px; text-decoration:none; font-weight:700; }
+      .dashboard-return:hover { background:#dcfce7; }
+      .dashboard-return:focus-visible { outline:3px solid #16a34a; outline-offset:3px; }
+    </style>
+
+  <main class="rental-shell">
+    <section class="rental-hero"><div><span class="eyebrow">KISAN MITHR • FARM EQUIPMENT NETWORK</span><h1>Farm Equipment Rental</h1><p>Find the right machine nearby, or earn from equipment you already own.</p><div class="hero-points"><span>📍 GPS-based discovery</span><span>📅 Smart date availability</span><span>🤝 Direct farmer requests</span></div></div><div class="hero-art"><img src="https://images.unsplash.com/photo-1758608951432-773ae6a33f56?auto=format&fit=crop&w=1000&q=85&utm_source=chatgpt.com" alt="Green agricultural fields"></div></section>
+    <div id="rental-message" role="status"></div>
+    <section class="mode-grid">
+      <button class="mode-card owner-mode" data-mode="owner" type="button"><span class="mode-icon">🚜</span><span><strong>Give Equipment for Rent</strong><small>List your tractor, harvester or farm machine and receive requests.</small></span><b>List equipment →</b></button>
+      <button class="mode-card renter-mode" data-mode="renter" type="button"><span class="mode-icon">🌾</span><span><strong>Take Equipment for Rent</strong><small>Discover nearby equipment and request the dates you need.</small></span><b>Find equipment →</b></button>
+    </section>
+    <nav class="rental-tabs" id="rental-tabs" aria-label="Rental sections"></nav>
+    <section id="rental-view" aria-live="polite"><div class="loading-card">Choose whether you want to give equipment for rent or take equipment for rent.</div></section>
+    <section class="how-it-works"><h2>Fair bookings, without date clashes</h2><p>Owners can accept different farmers for different date ranges. When one request is accepted, any other request overlapping those dates is automatically rejected. Non-overlapping requests remain available.</p><div class="date-example"><div><b>Farmer A</b><strong>17–20</strong><small class="accepted">Accepted</small></div><div><b>Farmer B</b><strong>22–24</strong><small class="accepted">Accepted</small></div><div><b>Farmer C</b><strong>19–22</strong><small class="rejected">Rejected • overlaps</small></div></div></section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

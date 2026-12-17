@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Kisan Mithr</title>
+
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/contact.css">
+
+    <script src="/js/common.js" defer></script>
+    <script src="/js/location.js" defer></script>
+    <script src="/js/language.js" defer></script>
+    <script src="/js/tts.js" defer></script>
+    <script src="/js/contact.js" defer></script>
+</head>
+
+<body>
+
+    <div id="site-header"></div>
+
+    <main class="contact-page">
+
+        <section class="contact-hero">
+
+            <span>WE ARE HERE TO HELP</span>
+
+            <h1>Contact Kisan Mithr 🌱</h1>
+
+            <p>
+                Have questions, suggestions or need assistance?
+                Send us a message. We would love to hear from you.
+            </p>
+
+        </section>
+
+
+        <section class="contact-container">
+
+            <div class="contact-information">
+
+                <h2>Get in Touch</h2>
+
+                <p>
+                    Reach out to us for questions about our
+                    agricultural services and platform.
+                </p>
+
+                <div class="contact-item">
+                    <span>📧</span>
+                    <div>
+                        <h3>Email Address</h3>
+                        <p>support@kisanmithr.example</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>📧</span>
+                    <div>
+                        <h3>General Enquiries</h3>
+                        <p>info@kisanmithr.example</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>📞</span>
+                    <div>
+                        <h3>Phone Number</h3>
+                        <p>+91 90000 12345</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>📞</span>
+                    <div>
+                        <h3>Customer Support</h3>
+                        <p>+91 90000 67890</p>
+                    </div>
+                </div>
+
+                <p class="dummy-note">
+                    Note: These are sample contact details.
+                    Replace them with actual contact information
+                    before deployment.
+                </p>
+
+            </div>
+
+
+            <div class="contact-form-container">
+
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    Fill in the details below and submit your enquiry.
+                </p>
+
+                <form id="contactForm">
+
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="mobile">Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        maxlength="10"
+                        placeholder="Enter mobile number"
+                    >
+
+                    <label for="subject">Subject</label>
+
+                    <select id="subject" name="subject" required>
+                        <option value="">Select a subject</option>
+                        <option value="Government Schemes">Government Schemes</option>
+                        <option value="Crop Calculator">Crop Calculator</option>
+                        <option value="Market Prices">Market Prices</option>
+                        <option value="Marketplace">Marketplace</option>
+                        <option value="Vehicle Rental">Vehicle Rental</option>
+                        <option value="Labour Services">Labour Services</option>
+                        <option value="Coolies Services">Coolies Services</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="message">Your Message</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" id="contactSubmit">
+                        Submit Message
+                    </button>
+
+                    <p id="contactStatus" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

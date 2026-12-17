@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mithr | 7-Day Weather</title>
+
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/weather.css">
+
+    <script src="/js/common.js" defer></script>
+    <script src="/js/location.js" defer></script>
+    <script src="/js/weather.js" defer></script>
+</head>
+
+<body>
+
+
+
+
+    <header id="site-header"></header>
+    <a href="/dashboard.html" class="dashboard-return" aria-label="Back to Dashboard">← Back to Dashboard</a>
+    <style>
+      .dashboard-return { display:inline-flex; align-items:center; gap:8px; margin:10px 20px 16px; padding:10px 16px; color:#14532d; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:10px; text-decoration:none; font-weight:700; }
+      .dashboard-return:hover { background:#dcfce7; }
+      .dashboard-return:focus-visible { outline:3px solid #16a34a; outline-offset:3px; }
+    </style>
+
+
+    <main class="weather-container">
+
+        <section class="weather-heading">
+            <div>
+                <p class="weather-tag">🌾 FARMER WEATHER ASSISTANT</p>
+                <h1>Weather Forecast</h1>
+                <p>Plan your farming activities with a 7-day weather forecast.</p>
+            </div>
+        </section>
+
+        <section class="location-section">
+            <div class="location-info">
+                <span>📍</span>
+                <div>
+                    <h3 id="locationName">Detecting your location...</h3>
+                    <p id="locationStatus">Allow location access or search manually.</p>
+                </div>
+            </div>
+
+            <button id="detectLocationBtn" class="location-btn">
+                Use My Location
+            </button>
+        </section>
+
+        <section class="search-section">
+            <input
+                type="text"
+                id="locationInput"
+                placeholder="Enter village, town or district"
+            >
+            <button id="searchBtn">Search</button>
+        </section>
+
+        <p id="errorMessage" class="error-message"></p>
+
+        <section class="current-weather" id="currentWeather">
+            <div class="current-left">
+                <p>TODAY'S WEATHER</p>
+                <h2 id="currentCondition">Loading...</h2>
+                <h1 id="currentTemperature">--°C</h1>
+                <p id="currentDate"></p>
+            </div>
+
+            <div class="current-icon" id="currentIcon">🌤️</div>
+
+            <div class="weather-details">
+                <div>
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <strong id="humidity">--%</strong>
+                </div>
+
+                <div>
+                    <span>🌬️</span>
+                    <p>Wind Speed</p>
+                    <strong id="windSpeed">-- km/h</strong>
+                </div>
+
+                <div>
+                    <span>🌧️</span>
+                    <p>Rain Chance</p>
+                    <strong id="rainChance">--%</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-section">
+            <h2>7-Day Weather Forecast</h2>
+            <p class="section-description">
+                Daily temperature, rainfall probability and weather conditions.
+            </p>
+
+            <div id="forecastContainer" class="forecast-grid">
+                <p>Loading forecast...</p>
+            </div>
+        </section>
+
+        <section class="farming-alert-section">
+            <h2>🌱 Farming Weather Alerts</h2>
+            <div id="farmingAlerts" class="alert-list">
+                <p>Checking weather conditions...</p>
+            </div>
+        </section>
+
+        <p class="weather-footer">
+            Weather information provided by Open-Meteo.
+            Forecasts are estimates and may change.
+        </p>
+
+    </main>
+
+    <footer id="site-footer"></footer>
+
+</body>
+</html>

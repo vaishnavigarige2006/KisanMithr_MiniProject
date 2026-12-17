@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kisan Mithr | Labour Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/labour.css">
+
+    <script src="/js/common.js" defer></script>
+    <script src="/js/language.js" defer></script>
+    <script src="/js/tts.js" defer></script>
+    <script src="/js/location.js" defer></script>
+    <script src="/js/labour.js" defer></script>
+</head>
+
+<body>
+
+
+
+
+    <!-- Same Shared Navigation as Dashboard -->
+    <div id="site-header"></div>
+    <a href="/dashboard.html" class="dashboard-return" aria-label="Back to Dashboard">← Back to Dashboard</a>
+    <style>
+      .dashboard-return { display:inline-flex; align-items:center; gap:8px; margin:10px 20px 16px; padding:10px 16px; color:#14532d; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:10px; text-decoration:none; font-weight:700; }
+      .dashboard-return:hover { background:#dcfce7; }
+      .dashboard-return:focus-visible { outline:3px solid #16a34a; outline-offset:3px; }
+    </style>
+
+
+    <!-- Labour Feature -->
+    <main class="labour-page">
+
+        <header class="labour-heading">
+            <h1 data-i18n="labour">Labour Services</h1>
+            <span id="lp"></span>
+            <button id="switch" type="button" hidden>⇄</button>
+        </header>
+
+        <div class="tabs" id="tabs"></div>
+
+        <div id="msg"></div>
+
+        <div id="view"></div>
+
+    </main>
+
+    <!-- Same Shared Footer as Dashboard -->
+    <div id="site-footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kisan Mithr | Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            min-height: 100vh;
+            background: #f2f6ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,.12);
+        }
+
+        .image-section {
+            background:
+                linear-gradient(rgba(12,45,20,.55),rgba(12,45,20,.65)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200')
+                center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .image-content h1 {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .image-content h2 {
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .image-content p {
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .form-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 35px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .form-card h2 {
+            color: #245c31;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 15px 0 7px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus {
+            border-color: #28743b;
+            box-shadow: 0 0 0 2px rgba(40,116,59,.1);
+        }
+
+        .phone-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .phone-box span {
+            padding: 13px;
+            background: #f1f5ef;
+            border-right: 1px solid #ddd;
+        }
+
+        .phone-box input {
+            border: none;
+            border-radius: 0;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #28743b;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #1d572c;
+        }
+
+        .btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .err {
+            color: #c62828;
+            background: #ffebee;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            color: #1b5e20;
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 22px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .form-note a {
+            color: #28743b;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media(max-width:750px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .image-section {
+                min-height: 220px;
+            }
+
+            .image-content h1 {
+                font-size: 29px;
+            }
+
+            .image-content h2 {
+                font-size: 20px;
+            }
+
+            .form-section {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="image-section">
+        <div class="image-content">
+            <h1>🌾 Kisan Mithr</h1>
+
+            <h2>Welcome Back, Farmer!</h2>
+
+            <p>
+                Your digital farming companion is here.
+                Login to explore government schemes,
+                check latest market prices, connect with
+                workers and make smarter farming decisions.
+            </p>
+        </div>
+    </section>
+
+    <section class="form-section">
+
+        <div class="form-card">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Login to your Kisan Mithr account.
+            </p>
+
+            <div id="msg" role="status"></div>
+
+            <form id="loginForm">
+
+                <label for="phone">Mobile Number</label>
+
+                <div class="phone-box">
+                    <span>+91</span>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        inputmode="numeric"
+                        maxlength="10"
+                        placeholder="Enter 10-digit mobile number"
+                        required
+                    >
+                </div>
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="btn" id="loginBtn">
+                    Log in
+                </button>
+
+            </form>
+
+            <p class="form-note">
+                Don't have an account?
+                <a href="/register.html">Create Account</a>
+            </p>
+
+            <p class="form-note">
+                Your farming journey starts here. 🌱
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const form = document.getElementById("loginForm");
+    const msg = document.getElementById("msg");
+    const loginBtn = document.getElementById("loginBtn");
+
+    function showMessage(message, type = "err") {
+        msg.className = type;
+        msg.textContent = message;
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        msg.textContent = "";
+        msg.className = "";
+
+        const phone = document.getElementById("phone").value.trim();
+        const password = document.getElementById("password").value;
+
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+            showMessage("Enter a valid 10-digit Indian mobile number.");
+            return;
+        }
+
+        if (!password) {
+            showMessage("Please enter your password.");
+            return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Logging in...";
+
+        try {
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    phone: phone,
+                    password: password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Login failed. Check your details."
+                );
+            }
+
+            if (!data.token || !data.user) {
+                throw new Error(
+                    "Invalid server response. Please check server.js."
+                );
+            }
+
+            // Save login session
+            sessionStorage.setItem("token", data.token);
+            sessionStorage.setItem("user", JSON.stringify(data.user));
+
+            showMessage("Login successful! Redirecting...", "success");
+
+            // Redirect based on database role
+            // All users, including admins, open the common dashboard
+            window.location.assign("/dashboard.html");
+
+        } catch (error) {
+            showMessage(error.message || "Something went wrong.");
+
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Log in";
+
+            console.error("Login error:", error);
+        }
+    });
+</script>
+
+</body>
+</html>

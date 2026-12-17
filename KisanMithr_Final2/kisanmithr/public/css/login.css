@@ -1,0 +1,147 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body.login-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f2f7ef;
+}
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 100vh;
+}
+
+.login-image {
+    background:
+        linear-gradient(rgba(10, 45, 20, 0.55), rgba(10, 45, 20, 0.65)),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1500&q=85")
+        center/cover;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: white;
+}
+
+.login-overlay {
+    max-width: 550px;
+}
+
+.login-overlay h1 {
+    font-size: 42px;
+}
+
+.login-overlay h2 {
+    font-size: 30px;
+    line-height: 1.4;
+}
+
+.login-overlay p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.login-form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.login-card {
+    background: white;
+    padding: 40px;
+    width: 100%;
+    max-width: 430px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.login-card h2 {
+    color: #225b2b;
+}
+
+.login-card p {
+    color: #657365;
+    line-height: 1.6;
+}
+
+.login-card label {
+    display: block;
+    margin: 22px 0 8px;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d7e1d5;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.phone-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.phone-input span {
+    padding: 14px;
+    background: #edf5eb;
+    border-radius: 8px;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #26743a;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#loginMessage {
+    overflow-wrap: anywhere;
+    color: #26743a;
+}
+
+.login-note {
+    text-align: center;
+    margin-top: 25px;
+}
+
+@media(max-width: 800px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-image {
+        min-height: 280px;
+        padding: 30px;
+    }
+
+    .login-overlay h1 {
+        font-size: 32px;
+    }
+
+    .login-overlay h2 {
+        font-size: 23px;
+    }
+
+    .login-form-section {
+        padding: 25px 15px;
+    }
+}

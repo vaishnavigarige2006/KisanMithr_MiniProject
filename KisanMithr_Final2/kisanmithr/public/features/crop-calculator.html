@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Information | KisanMithr</title>
+
+    <link rel="stylesheet" href="../css/crop-calculator.css">
+    <script src="/js/location.js" defer></script>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <h1>Crop Information</h1>
+        <p>Find suitable soil types, common crop diseases, symptoms and prevention methods.</p>
+    </header>
+
+    <a href="/dashboard.html" class="back-link">← Back to Dashboard</a>
+    <style>
+      .back-link { display:inline-flex; margin:10px 20px 16px; padding:10px 16px; color:#14532d; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:10px; text-decoration:none; font-weight:700; }
+    </style>
+
+    <main class="container">
+
+        <section class="crop-selection">
+            <h2>Select a Crop</h2>
+
+            <input
+                type="text"
+                id="cropSearch"
+                placeholder="Search for a crop..."
+                autocomplete="off"
+            >
+
+            <div id="cropList" class="crop-list">
+                <p>Loading crops...</p>
+            </div>
+        </section>
+
+        <section id="cropDetails" class="crop-details" hidden>
+            <h2 id="cropName"></h2>
+
+            <div class="info-card">
+                <h3>Suitable Soil Types</h3>
+                <ul id="soilList"></ul>
+            </div>
+
+            <div class="disease-section">
+                <h3>Common Diseases</h3>
+                <div id="diseaseList"></div>
+            </div>
+        </section>
+
+        <p id="message" class="message"></p>
+
+    </main>
+
+    <script src="../js/crop-info.js"></script>
+
+</body>
+</html>
